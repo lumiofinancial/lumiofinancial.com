@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumio Financial | El Paso's Trusted Cash Home Buyer</title>
+  <meta name="description" content="Lumio Financial buys houses for cash in El Paso, TX. Close in as little as 7 days. No repairs, no fees, no hassle." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #0b1628;
+      --navy-mid:   #112240;
+      --navy-light: #1a3257;
+      --accent:     #4fc3f7;
+      --accent2:    #38bdf8;
+      --text:       #e2e8f0;
+      --muted:      #94a3b8;
+      --white:      #ffffff;
+      --radius:     8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--navy);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11,22,40,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(79,195,247,0.15);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--accent); }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(79,195,247,0.08) 0%, transparent 70%),
+        var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234fc3f7' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-content { position: relative; max-width: 760px; }
+    .badge {
+      display: inline-block;
+      background: rgba(79,195,247,0.12);
+      border: 1px solid rgba(79,195,247,0.3);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+    h1 .highlight { color: var(--accent); }
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+    }
+    .btn-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--navy);
+    }
+    .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); box-shadow: 0 4px 20px rgba(79,195,247,0.35); }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1.5px solid rgba(79,195,247,0.4);
+    }
+    .btn-outline:hover { border-color: var(--accent); background: rgba(79,195,247,0.07); }
+
+    /* ── TRUST BAR ── */
+    .trust-bar {
+      background: var(--navy-mid);
+      border-top: 1px solid rgba(79,195,247,0.1);
+      border-bottom: 1px solid rgba(79,195,247,0.1);
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .trust-item svg { color: var(--accent); flex-shrink: 0; }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .step {
+      background: var(--navy-mid);
+      border: 1px solid rgba(79,195,247,0.12);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      position: relative;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .step:hover { border-color: rgba(79,195,247,0.35); transform: translateY(-3px); }
+    .step-num {
+      width: 40px; height: 40px;
+      background: rgba(79,195,247,0.12);
+      border: 1px solid rgba(79,195,247,0.25);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+    .step h3 { font-size: 1.1rem; color: var(--white); margin-bottom: 0.5rem; }
+    .step p { color: var(--muted); font-size: 0.92rem; }
+
+    /* ── WHY US ── */
+    #why { background: var(--navy-mid); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .why-card {
+      background: var(--navy-light);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      border: 1px solid rgba(79,195,247,0.08);
+    }
+    .why-icon {
+      width: 48px; height: 48px;
+      background: rgba(79,195,247,0.1);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+    .why-card h3 { font-size: 1rem; color: var(--white); margin-bottom: 0.4rem; }
+    .why-card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* ── CTA ── */
+    #contact {
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 100%, rgba(79,195,247,0.07) 0%, transparent 70%),
+        var(--navy);
+      text-align: center;
+    }
+    #contact h2 { margin-bottom: 0.75rem; }
+    #contact p { color: var(--muted); margin-bottom: 2rem; }
+    .contact-card {
+      background: var(--navy-mid);
+      border: 1px solid rgba(79,195,247,0.18);
+      border-radius: 12px;
+      padding: 2.5rem;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .form-group { margin-bottom: 1rem; text-align: left; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.4rem; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--navy-light);
+      border: 1px solid rgba(79,195,247,0.2);
+      border-radius: var(--radius);
+      color: var(--text);
+      padding: 0.7rem 1rem;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 90px; }
+    .form-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+      line-height: 1.5;
+    }
+    .form-note a { color: var(--accent); text-decoration: none; }
+    .form-note a:hover { text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080f1c;
+      border-top: 1px solid rgba(79,195,247,0.1);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--muted); text-decoration: none; margin: 0 0.5rem; }
+    footer a:hover { color: var(--accent); }
+    footer .footer-links { margin-top: 0.75rem; }
+
+    @media (max-width: 600px) {
+      nav ul { display: none; }
+      .trust-bar { gap: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Lumio <span>Financial</span></div>
+  <ul>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#contact">Get Offer</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="badge">El Paso, TX · Cash Home Buyers</div>
+    <h1>Sell Your Home Fast.<br><span class="highlight">Close in 7 Days.</span></h1>
+    <p>Lumio Financial buys houses as-is for cash — no repairs, no agent fees, no lengthy closing timelines. Just a fair offer and a quick close.</p>
+    <div class="btn-group">
+      <a href="#contact" class="btn btn-primary">Get My Cash Offer</a>
+      <a href="#how-it-works" class="btn btn-outline">See How It Works</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+    Close in as little as 7 days
+  </div>
+  <div class="trust-item">
+    <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+    No repairs or cleaning required
+  </div>
+  <div class="trust-item">
+    <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+    Zero agent commissions or fees
+  </div>
+  <div class="trust-item">
+    <svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+    Locally owned in El Paso, TX
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works">
+  <div class="container">
+    <div class="section-label">The Process</div>
+    <h2>Three Simple Steps</h2>
+    <p class="section-sub">No open houses, no negotiations, no surprises. We make selling your home straightforward.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Submit Your Property</h3>
+        <p>Fill out our quick form with your property address and basic details. Takes less than two minutes.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Receive a Cash Offer</h3>
+        <p>We'll review your property and present a no-obligation cash offer — typically within 24 hours.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Pick Your Close Date</h3>
+        <p>Accept the offer and choose a closing date that works for you. We can close in as little as 7 days.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="container">
+    <div class="section-label">Why Lumio Financial</div>
+    <h2>A Better Way to Sell</h2>
+    <p class="section-sub">Skip the uncertainty of the traditional market and get to closing faster.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>As-Is Purchases</h3>
+        <p>We buy in any condition — inherited properties, damaged homes, or homes needing major repairs.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>Fast Closing</h3>
+        <p>Traditional sales take 30–90 days. We close on your timeline — often within a week.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        </div>
+        <h3>No Hidden Costs</h3>
+        <p>No agent commissions (typically 6%), no closing costs passed to you, no repair credits demanded.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3>Local El Paso Team</h3>
+        <p>We're local investors who know the El Paso market — not a national algorithm making lowball offers.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <h3>Simple Paperwork</h3>
+        <p>We handle the title work and closing coordination. You just show up (or sign remotely) and collect.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>Any Situation</h3>
+        <p>Divorce, foreclosure, relocation, estate sale, tired landlord — we've helped homeowners in every situation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / CTA -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Get Started</div>
+    <h2>Request Your Free Cash Offer</h2>
+    <p>No obligation. No pressure. Just a fair offer from a local buyer.</p>
+    <div class="contact-card">
+      <form>
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Jane Smith" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="(915) 555-0100" required />
+        </div>
+        <div class="form-group">
+          <label for="address">Property Address</label>
+          <input type="text" id="address" name="address" placeholder="123 Main St, El Paso, TX 79901" required />
+        </div>
+        <div class="form-group">
+          <label for="situation">Your Situation (optional)</label>
+          <select id="situation" name="situation">
+            <option value="">Select one…</option>
+            <option>Inherited property</option>
+            <option>Facing foreclosure</option>
+            <option>Relocating</option>
+            <option>Divorce / estate</option>
+            <option>Tired landlord</option>
+            <option>Just want a fast sale</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="notes">Additional Notes (optional)</label>
+          <textarea id="notes" name="notes" placeholder="Anything else we should know about the property?"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; font-size:1rem; padding:0.9rem;">
+          Get My Cash Offer →
+        </button>
+        <p class="form-note">
+          By submitting this form you agree to our <a href="terms.html">Terms &amp; Conditions</a> and
+          <a href="privacy-policy.html">Privacy Policy</a>. You consent to receive SMS and phone calls
+          from Lumio Financial LLC regarding your property inquiry. Message &amp; data rates may apply.
+          Reply STOP to opt out.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo" style="margin-bottom:0.5rem;">Lumio <span style="color:var(--accent)">Financial</span></div>
+  <div>El Paso's Trusted Cash Home Buyer &mdash; El Paso, TX</div>
+  <div class="footer-links">
+    <a href="privacy-policy.html">Privacy Policy</a> &middot;
+    <a href="terms.html">Terms &amp; Conditions</a>
+  </div>
+  <div style="margin-top:1rem;">&copy; 2025 Lumio Financial LLC. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
